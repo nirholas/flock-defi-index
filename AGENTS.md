@@ -4,21 +4,19 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Methodology, screening and rebalance proposals for the Flock DeFi Index (FDI) on Solana
+The Flock DeFi Index (FDI): a rules-based index of Solana DeFi tokens. `METHODOLOGY.md` is the rulebook in English, `src/methodology.ts` is the same rulebook as code, `src/screen.ts` applies it to Jupiter's live data, and `data/` holds every dated composition and screen. It is a specification and a screen, not a deployed fund. The engine it targets is [flock-protocol](https://github.com/nirholas/flock-protocol).
 
 - Source: https://github.com/nirholas/flock-defi-index
-- Primary language: TypeScript
+- Language: TypeScript (strict), Node, vitest
 
 ## Repository layout
 
-- `data/`
-- `site/`
-- `src/`
-- `test/`
-- `README.md`
-- `package.json`
-
-Tests live in `test/`. Add or update a test next to the code you change.
+- `METHODOLOGY.md`, `src/methodology.ts`: the rules, written twice. Change both together.
+- `src/screen.ts`, `src/jupiter.ts`, `src/propose.ts`: screen, market data client, launch or rebalance command printer
+- `data/`: committed, dated outputs (`latest.json`, `screen-<date>.json`, `weights-<date>.json`, `proposals/<date>.json`)
+- `site/`: static page that renders `site/data.json` against live prices (`npm run site`)
+- `test/methodology.test.ts`: screening, liquidity adjustment, capping and rounding arithmetic
+- `plugins/flock-defi-index/`: Claude Code plugin and skill
 
 ## Setup
 
@@ -32,8 +30,16 @@ npm install
 |---|---|
 | test | `npm test` |
 | typecheck | `npm run typecheck` |
+| screen the live universe | `npm run screen -- --verbose` |
+| print the launch or rebalance command | `npm run propose` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run the test and typecheck commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+
+## Rules specific to this repository
+
+- Every threshold is a named constant in `RULES` (`src/methodology.ts`). Do not hardcode a token list: the universe is Jupiter's verified set with the `defi` tag.
+- Files in `data/` are dated records. Add a new dated file for a new run; do not edit an old composition.
+- Treat unknown mint or freeze authority as not disabled. Do not relax the custody rules.
 
 ## Conventions
 

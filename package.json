@@ -9,7 +9,7 @@
     "propose": "tsx src/propose.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "site": "node --run-script-shim 2>/dev/null || npx --yes serve site"
+    "site": "npx --yes serve site"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -17,5 +17,23 @@
     "typescript": "^5.6.0",
     "vite": "^7.3.7",
     "vitest": "^4.1.12"
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/nirholas/flock-defi-index#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/flock-defi-index.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/flock-defi-index/issues"
+  },
+  "keywords": [
+    "solana",
+    "defi",
+    "index-fund",
+    "index-methodology",
+    "rebalancing",
+    "portfolio",
+    "typescript"
+  ]
 }

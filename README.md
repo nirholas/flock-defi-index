@@ -1,11 +1,8 @@
 # Flock DeFi Index (FDI)
 
-The DeFi bluechips of Solana, in one token. This repository is the index's rulebook, the code that
-runs it, and every composition it has ever published.
+The Flock DeFi Index (FDI) is a rules-based index of Solana DeFi governance tokens: a published methodology, a TypeScript screen that applies it to Jupiter's live data, and every composition it has produced, all in this repository. It is a specification and a screen, not a live fund: nothing is deployed (see [Status](#status)).
 
-Built on [flock-protocol](https://github.com/nirholas/flock-protocol), the index engine: in-kind
-issuance and redemption, no privileged party able to move the fund's assets, and rebalances that
-clear as public Dutch auctions.
+The index is meant to run on [flock-protocol](https://github.com/nirholas/flock-protocol), the index engine: in-kind issuance and redemption, no privileged party able to move the fund's assets, and rebalances that clear as public Dutch auctions.
 
 ## Composition, 2026-09-07
 
@@ -63,7 +60,39 @@ The index is specified and screened; it is not deployed. The engine it runs on i
 deployed nowhere, and this repository does not hold a launch key. `npm run propose` prints the exact
 command that would launch it.
 
-MIT.
+## FAQ
+
+### What is the Flock DeFi Index?
+
+A methodology (`METHODOLOGY.md`, version 1.0.0) and the code that runs it. It selects tokens from Jupiter's verified set that carry the `defi` tag, screens them for custody safety, size, liquidity and quality, weights the top ten by a liquidity-adjusted market cap, and caps the weights. The 2026-09-07 run produced four constituents.
+
+### Can I buy FDI today?
+
+No. The index is specified and screened, not deployed. The engine it targets is unaudited and deployed nowhere, and this repository holds no launch key. `npm run propose` prints the `flock` command that would launch it.
+
+### How are the weights calculated?
+
+Each token is scored at `min(market cap, 25 x on-chain liquidity)`, the top 10 are kept, and weights are capped at 35% and floored at 3%, redistributing proportionally and repeating until stable. They are then rounded to whole basis points by largest remainder so they sum to exactly 10000. A set of four names cannot each be under 35% and sum to 100%, so the result there is equal weight. The code is `src/methodology.ts`.
+
+### Which tokens are excluded?
+
+Anything with the Jupiter tags `lst`, `original-lst`, `stable`, `rwa`, `stocks`, `xstocks`, `prestocks`, `equities` or `token-2022`, any token whose mint or freeze authority is not provably disabled (unknown counts as not disabled), and any token that fails the thresholds: $50M market cap, $1M on-chain liquidity, 20,000 holders, 180 days since its first pool, organic score 50, and FDV at most 4x market cap. Token-2022 mints cannot be held by the engine yet.
+
+### How often does it rebalance?
+
+The methodology says monthly on the first Tuesday, with a quarterly reconstitution. A rebalance is proposed with a 24-hour timelock, a 2-hour auction, a premium band of -50 to +150 bps and a 100 bps NAV floor. Because the engine fixes the component set at sealing, adding or removing a name means a new index token.
+
+### Where does the data come from, and do I need an API key?
+
+From Jupiter's public API (`src/jupiter.ts`). No key and no account. Every screen is committed under `data/` with the full working, including each candidate that failed and why.
+
+### How do I reproduce a composition?
+
+`npm install`, then `npm run screen -- --verbose` to screen the live universe, and `npm test` for the arithmetic. Results change with market data, so compare against the dated files in `data/`.
+
+### What license is it under?
+
+MIT is the license the project declares. The repository does not yet contain a `LICENSE` file.
 
 ## Star History
 
