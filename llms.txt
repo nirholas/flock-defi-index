@@ -1,0 +1,36 @@
+# Flock DeFi Index (FDI)
+
+> A rules-based index of Solana DeFi governance tokens: a published methodology, a TypeScript screen that applies it to Jupiter's live data, and every dated composition. A specification and a screen, not a deployed fund.
+
+The index is meant to run on flock-protocol, the Solana index engine. Nothing is deployed: the engine is unaudited and deployed nowhere, and this repository holds no launch key. Tokens come from Jupiter's verified set with the `defi` tag; market cap is capped at 25x on-chain liquidity before weighting, and tokens whose mint or freeze authority is unknown are excluded. The screen uses Jupiter's public API with no key or account. The project declares MIT in package.json but has no LICENSE file yet.
+
+## Run it
+
+- `npm install`, then `npm run screen -- --verbose`: screen the live universe and write `data/latest.json` plus the full working
+- `npm test`: the methodology's arithmetic; `npm run typecheck`: tsc
+- `npm run propose`: print the `flock` command that would launch or rebalance the index (prints only)
+- `npm run site`: serve the static page in `site/` that renders the current composition against live prices
+- Claude Code plugin: `.claude-plugin/marketplace.json`, skill in `plugins/flock-defi-index/`
+
+## Docs
+
+- [README](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md): overview, current composition and FAQ
+- [Run it yourself](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md#run-it-yourself)
+- [What is in here](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md#what-is-in-here)
+- [The two decisions worth arguing about](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md#the-two-decisions-worth-arguing-about)
+- [Status](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md#status)
+- [FAQ](https://github.com/nirholas/flock-defi-index/blob/HEAD/README.md#faq)
+- [METHODOLOGY.md](https://github.com/nirholas/flock-defi-index/blob/HEAD/METHODOLOGY.md): the rulebook (universe, eligibility, weighting, schedule, known limitations)
+- [src/methodology.ts](https://github.com/nirholas/flock-defi-index/blob/HEAD/src/methodology.ts): the same rules in code, every threshold a named constant in `RULES`
+- [data/latest.json](https://github.com/nirholas/flock-defi-index/blob/HEAD/data/latest.json): the current composition; `data/` holds every dated screen, weight set and proposal
+- [Skill](https://github.com/nirholas/flock-defi-index/blob/HEAD/plugins/flock-defi-index/skills/flock-defi-index/SKILL.md): commands and flags for the screen and propose scripts
+- [AGENTS.md](https://github.com/nirholas/flock-defi-index/blob/HEAD/AGENTS.md): guidance for coding agents
+
+## Project
+
+- [Source](https://github.com/nirholas/flock-defi-index)
+- [Issues](https://github.com/nirholas/flock-defi-index/issues)
+- [Discussions](https://github.com/nirholas/flock-defi-index/discussions)
+- [flock-protocol](https://github.com/nirholas/flock-protocol): the index engine this targets
+- [flock-meme-index](https://github.com/nirholas/flock-meme-index): the sibling memecoin index
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
